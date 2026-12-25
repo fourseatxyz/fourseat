@@ -167,10 +167,15 @@
     {
       "id": "results",
       "column": "flying",
-      "status": "planned",
+      "status": "running",
       "title": "Public test: four seats against one rule",
       "body": "Two pretend copies of the app trade the same live launches for 48 hours. One has an AI model in the seats, the other only the built-in rules. The page shows progress until the end, then every finished trade, whoever wins.",
-      "links": []
+      "links": [
+        [
+          "See it",
+          "/results/"
+        ]
+      ]
     },
     {
       "id": "check",

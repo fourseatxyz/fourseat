@@ -1,0 +1,35 @@
+{
+ "a": {
+  "bought": 0,
+  "finished": 0,
+  "looked": 0,
+  "open": 0,
+  "passed": 0,
+  "vetoed": 0
+ },
+ "b": {
+  "bought": 0,
+  "finished": 0,
+  "looked": 0,
+  "open": 0,
+  "passed": 0,
+  "vetoed": 0
+ },
+ "budget": {
+  "calls": 1,
+  "failed": 0,
+  "guard_hit": false,
+  "guard_hour": null,
+  "limit_usd": 1,
+  "per_call_usd": 9e-05,
+  "refused": 0,
+  "spent_usd": 0.0001,
+  "stop_at_usd": 0.9
+ },
+ "hour": 0,
+ "hours": 48,
+ "model": "deepseek/deepseek-v4.1-flash",
+ "problems": [],
+ "status": "running",
+ "via": "OpenRouter"
+}

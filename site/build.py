@@ -11,7 +11,7 @@ css/js/config, and writes sitemap.xml + robots.txt. It fails on unknown tags and
 internal links that point nowhere.
 
 Tags: [[fee]] [[most]] [[tiers]] [[feedata]] [[ca]] (home only) [[contract]] [[face scout]] [[faces]]
-      [[rmlegend]] [[roadmap1]] [[roadmap2]] [[r1summary]] [[r2summary]] [[changes]] (from src/roadmap.json, src/changes.json)
+      [[rmlegend]] [[roadmap1]] [[roadmap2]] [[r1summary]] [[r2summary]] [[changes]] [[results]] (from src/roadmap.json, src/changes.json, src/results.json)
       [[mascot scout]] [[shot name w h | alt]] [[code | ...]] [[next id]] [[verdict]] {{repo}} {{x}} {{tg}} {{port}}
 The mascots come from src/static/assets/mascots/*.svg (made by art/mascots/make.py) and are inlined,
 so their eyes can blink.
@@ -220,6 +220,81 @@ def changes_list():
     out.append('</ol>')
     return ''.join(out)
 
+RESULTS = _data('results.json')
+TOKEN_URL = 'https://robinhoodchain.blockscout.com/token/'
+
+def _eth(v, sign=False):
+    s = f'{abs(v):.4f}'
+    return (('+' if v > 0 else '\u2212' if v < 0 else '') if sign else '') + s
+
+def _stat(n, label):
+    return f'<div class="rs-stat"><b>{esc(str(n))}</b><span>{esc(label)}</span></div>'
+
+def _side(key, d, done):
+    a = key == 'a'
+    tone, title, who = ('analyst', 'Copy A', 'Four seats with a model') if a else ('brass', 'Copy B', 'The built-in rules only')
+    crest = faces('line') if a else '<span class="rs-rule" aria-hidden="true"><i>if</i> holders &amp; flow &amp; spread <i>then</i> buy</span>'
+    body = ('Scout, Analyst and Risk each ask the model, and Trader only buys when Analyst and Risk both lean buy at 60% or more.'
+            if a else 'The same four seats, but every view comes from fixed rules in the code. No model is asked anything.')
+    stats = [_stat(d['looked'], 'launches at the table'), _stat(d['vetoed'], 'vetoed by the seven checks'),
+             _stat(d.get('passed', 0), 'passed by the seats'), _stat(d['bought'], 'buys'), _stat(d['finished'], 'finished trades'), _stat(d['open'], 'open right now' if not done else 'still open at the end')]
+    if done:
+        stats = [_stat(d['finished'], 'finished trades'), _stat(d['wins'], 'wins'), _stat(d['losses'], 'losses'),
+                 f'<div class="rs-stat net {"up" if d["net_eth"] > 0 else "down" if d["net_eth"] < 0 else ""}"><b>{_eth(d["net_eth"], True)}</b><span>pretend ETH, all finished trades</span></div>',
+                 _stat(d['looked'], 'launches at the table'), _stat(len(d.get('open_at_end', [])), 'still open at the end, not counted')]
+    return (f'<article class="rs-side {tone}" data-reveal><header><div><small>{title}</small><h3>{who}</h3></div>{crest}</header>'
+            f'<p>{body}</p><div class="rs-stats">{"".join(stats)}</div></article>')
+
+def _trades(key, d):
+    rows = d.get('trades') or []
+    name = 'Copy A, four seats with a model' if key == 'a' else 'Copy B, the built-in rules only'
+    left = d.get('open_at_end') or []
+    still = ('<p class="note">Still open at the end, so not counted: ' + ', '.join(_a(o['symbol'], TOKEN_URL + o['token']) for o in left) + '.</p>') if left else ''
+    if not rows:
+        return f'<section class="rs-log" data-reveal><h3>{name}</h3><p class="note">No finished trades in the 48 hours.</p>{still}</section>'
+    trs = ''.join(
+        f'<tr><td>{t["bought_h"]:.1f}</td><td><a href="{TOKEN_URL}{esc(t["token"])}" rel="noopener">{esc(t["symbol"])}</a></td>'
+        f'<td>{t["in_eth"]:.4f}</td><td>{t["out_eth"]:.4f}</td>'
+        f'<td class="{"up" if t["result_eth"] > 0 else "down" if t["result_eth"] < 0 else ""}">{_eth(t["result_eth"], True)} <small>{t["result_pct"]:+.1f}%</small></td>'
+        f'<td>{t["held_min"]} min</td><td>{esc(t["exit"])}</td></tr>' for t in rows)
+    return (f'<section class="rs-log" data-reveal><h3>{name}</h3><div class="rs-table"><table><thead><tr><th>Hour</th><th>Token</th><th>In</th><th>Out</th>'
+            f'<th>Result</th><th>Held</th><th>Exit</th></tr></thead><tbody>{trs}</tbody></table></div>{still}</section>')
+
+def results():
+    r = RESULTS
+    if not r:
+        return '<p class="note">The test has not started yet.</p>'
+    done, hours, hour = r['status'] == 'done', r['hours'], r['hour']
+    pct = 100 if done else round(hour / hours * 100, 1)
+    if done:
+        where = f'Finished. All {hours} hours are in.'
+    elif hour < 1:
+        where = f'Under an hour into {hours} hours.'
+    else:
+        where = f'Hour {hour} of {hours}. About {hours - hour} hours to go.'
+    b = r['budget']
+    per = f', about ${b["per_call_usd"]:.5f} a call' if b.get('per_call_usd') else ''
+    spent = 'less than $0.01' if b['spent_usd'] < 0.01 else f'${b["spent_usd"]:.2f}'
+    calls = f'{b["calls"]:,} model call{"" if b["calls"] == 1 else "s"}'
+    if b['guard_hit']:
+        guard = (f'<p class="rs-guard hit"><b>The budget stop was reached at hour {b["guard_hour"]}.</b> Copy A spent {spent} on {calls}{per}. '
+                 f'From that hour on its model is not asked anything, so every seat passes and copy A makes no new buys. Copy B is not affected.</p>')
+    else:
+        guard = (f'<p class="rs-guard">Copy A has spent {spent} of its ${b["limit_usd"]:.2f} model budget on {calls}{per}. '
+                 f'At ${b["stop_at_usd"]:.2f} it stops calling the model for the rest of the test, and this page will say so.</p>')
+    probs = ''.join(f'<p class="rs-problem">{esc(p)}</p>' for p in r.get('problems', []))
+    upd = '' if done else '<p class="note">This page is rebuilt about every 30 minutes. Until the end it shows progress only, so nobody can stop the test early on a good or bad run.</p>'
+    head = (f'<div class="rs-clock" data-reveal><div class="rs-where"><span class="st st-{"live" if done else "running"}">{"Finished" if done else "Running"}</span>'
+            f'<p>{esc(where)}</p></div><div class="rs-bar" role="img" aria-label="{pct:.0f}% of {hours} hours"><i style="width:{pct}%"></i></div>'
+            f'{upd}</div>')
+    sides = f'<div class="rs-sides">{_side("a", r["a"], done)}<div class="rs-vs" aria-hidden="true">vs</div>{_side("b", r["b"], done)}</div>'
+    model = (f'<div class="rs-model" data-reveal><small>The model in copy A</small><p><code>{esc(r["model"])}</code> through {esc(r["via"])}, '
+             f'paid from a ${b["limit_usd"]:.2f} budget.</p>{guard}</div>')
+    logs = (f'<div class="rs-logs" id="trades"><div class="sec-head" data-reveal><span class="kicker">Every finished trade</span><h2>Nothing left out.</h2>'
+            f'<p class="lead">Each row is one buy and the sell that closed it, in pretend ETH. Hour is counted from the start of the test.</p></div>'
+            f'{_trades("a", r["a"])}{_trades("b", r["b"])}</div>') if done else ''
+    return head + probs + sides + model + logs
+
 def day(iso):
     y, m, d = (int(x) for x in iso.split('-'))
     return f'{d} {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} {y}'
@@ -281,7 +356,7 @@ def footer():
     feats = [(f'/features/{f[0]}/', f[2], '') for f in FEATURES]
     learn = [('/how-it-works/', 'How it works', ''), ('/docs/', 'Docs', ''), ('/docs/#troubleshooting', 'Troubleshooting', ''), ('/faq/', 'FAQ', '')]
     proj = [('/token/', '$FOURSEAT', ''), ('/roadmap/', 'Roadmap', ''), (REPO, 'Source code', 'github'), (f'{REPO}/issues', 'Report a problem', 'github'),
-            ('/changes/', 'Latest changes', ''), (f'{REPO}/blob/main/LICENSE', 'MIT license', 'github')]
+            ('/changes/', 'Latest changes', ''), ('/results/', 'Public test', ''), (f'{REPO}/blob/main/LICENSE', 'MIT license', 'github')]
     trust = [('/security/', 'Security', ''), ('/risk/', 'Risk notice', ''), ('/privacy/', 'Privacy', ''), ('/terms/', 'Terms', '')]
     official = [(SITE + '/', 'fourseat.xyz', ''), (LINKS['x'] or '#', 'X', 'x'), (LINKS['telegram'] or '#', 'Telegram', 'telegram'),
                 (BUY or LINKS['pons'] or 'https://ponsfamily.com', 'Pons', 'pons')]
@@ -307,6 +382,7 @@ def tags(body, file):
         body = (body.replace('[[rmlegend]]', rm_legend()).replace('[[roadmap1]]', roadmap1()).replace('[[roadmap2]]', roadmap2())
                 .replace('[[r1summary]]', r1_summary()).replace('[[r2summary]]', r2_summary()))
     if '[[changes]]' in body: body = body.replace('[[changes]]', changes_list())
+    if '[[results]]' in body: body = body.replace('[[results]]', results())
     body = re.sub(r'\[\[face (\w+)(?: (\w+))?\]\]', lambda m: face(m.group(1), m.group(2) or ''), body)
     body = re.sub(r'\[\[mascot (\w+)\]\]', lambda m: figure(m.group(1)), body)
     body = re.sub(r'\[\[svg (\w+)\]\]', lambda m: mascot(m.group(1)), body)

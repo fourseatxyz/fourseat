@@ -1,0 +1,45 @@
+<!--
+title: Public test: four seats against one rule | Fourseat
+description: Two pretend copies of Fourseat trade the same live launches for 48 hours. One asks an AI model, the other uses only the built-in rules. Progress until the end, then every finished trade.
+-->
+<section class="head plain">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>Four seats against one rule.</h1>
+      <p>Two pretend copies of Fourseat trade the same live launches for 48 hours. Copy A puts an AI model in the seats. Copy B uses only the built-in rules. When the time is up, every finished trade goes on this page, whichever copy comes out ahead.</p>
+    </div>
+    [[mascot analyst]]
+  </div>
+</section>
+<section class="sec rs">
+  <div class="wrap">
+    [[results]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><span class="kicker">The rules of the test</span><h2>Same table, one difference.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>Same code</dt><dd>Both copies run the public app from the <a href="{{repo}}">repository</a>, unchanged, on the same computer.</dd></div>
+      <div><dt>Same launches</dt><dd>Both watch Robinhood Chain for new Pons launches at the same time and see the same numbers.</dd></div>
+      <div><dt>Same seven checks</dt><dd>A launch that fails any of them is vetoed in code before a seat speaks, in both copies.</dd></div>
+      <div><dt>Same limits</dt><dd>0.02 pretend ETH a trade, at most three open, out at +80%, &minus;25% or after 60 minutes. Fees are counted as if the trades were real.</dd></div>
+      <div><dt>One difference</dt><dd>In copy A, Scout, Analyst and Risk each ask the model. In copy B they answer from fixed rules. Trader is code in both.</dd></div>
+      <div><dt>Pretend money only</dt><dd>No real ETH moves and no wallet is used.</dd></div>
+      <div><dt>48 hours, fixed</dt><dd>The length was set before the start and does not change. Trades still open at the end are listed but not counted.</dd></div>
+      <div><dt>A capped budget</dt><dd>Copy A's model may cost at most one dollar for the whole test. If it reaches the stop, copy A's seats pass from then on and the page says when.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><span class="kicker">Read it with care</span><h2>What this cannot prove.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>48 hours is a small sample</dt><dd>A handful of trades can swing either way by luck.</dd></div>
+      <div><dt>One model, one setting</dt><dd>A different model, or different limits, could do better or worse.</dd></div>
+      <div><dt>These launches are not next week's</dt><dd>The market in these hours may look nothing like later ones.</dd></div>
+      <div><dt>Pretend fills are estimates</dt><dd>They are priced from the live pool, but a real trade also pays gas and can move the price itself.</dd></div>
+      <div><dt>Not a forecast</dt><dd>Whatever the result, it says nothing certain about any other time. New tokens are extremely risky.</dd></div>
+    </dl>
+  </div>
+</section>
