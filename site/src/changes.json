@@ -1,5 +1,22 @@
 [
   {
+    "id": "results",
+    "date": "2026-12-25",
+    "tone": "scout",
+    "title": "A public test started: four seats against one rule",
+    "body": "Two pretend copies of the app now trade the same live launches for 48 hours. Copy A asks an AI model in the seats, deepseek/deepseek-v4.1-flash through OpenRouter, with a budget of one dollar that stops its calls at 90 cents. Copy B uses only the built-in rules. The page shows progress until the end, then every finished trade, whichever copy comes out ahead.",
+    "proof": [
+      [
+        "Commit 7118162",
+        "https://github.com/fourseatxyz/fourseat/commit/71181625ffae37183b3a0c6aa7d85a3fad9bbf83"
+      ],
+      [
+        "The test",
+        "/results/"
+      ]
+    ]
+  },
+  {
     "id": "fee",
     "date": "2026-12-25",
     "tone": "analyst",
