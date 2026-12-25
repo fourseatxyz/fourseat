@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { decodeAbiParameters, zeroAddress } from 'viem'
-import { feeFor, feePart, HOUSE_FEE, nextTier, type FeeSchedule } from '../src/fees.ts'
+import { FEE_RECIPIENT, feeFor, feePart, FOURSEAT_TOKEN, HOUSE_FEE, nextTier, type FeeSchedule } from '../src/fees.ts'
 import { ADDR } from '../src/pons.ts'
 import { ACTION, COMMAND, encodeSwap, less } from '../src/router.ts'
 import { FEE_TO, FOURSEAT, HOOK, readRouterCall, swapIn, TOKEN } from './helpers.ts'
@@ -13,6 +13,13 @@ test('the full fee is 1%, and $FOURSEAT holders get 10%, 30% or 50% off', () => 
   const held = [0, 999_999, 1_000_000, 4_999_999, 5_000_000, 9_999_999, 10_000_000, 80_000_000]
   assert.deepEqual(held.map(n => feeFor(live, n).bps), [100, 100, 90, 90, 70, 70, 50, 50])
   assert.deepEqual(held.map(n => feeFor(live, n).off), [0, 0, 10, 10, 30, 30, 50, 50])
+})
+
+test('the release charges the fee to the Fourseat dev wallet and reads $FOURSEAT for the discount', () => {
+  assert.equal(FEE_RECIPIENT, '0x97728541D7877d803dD56C88461DfbB1a5C79b16')
+  assert.equal(FOURSEAT_TOKEN, '0xB0EedCC29fe05461E82A5dC5B6e1bC692cb4Faaa')
+  if (!process.env.FEE_RECIPIENT) assert.equal(HOUSE_FEE.recipient, FEE_RECIPIENT)
+  assert.deepEqual(feeFor(HOUSE_FEE, 0), { bps: 100, off: 0 })
 })
 
 test('no token address means no discount, and no fee address means no fee', () => {

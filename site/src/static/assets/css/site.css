@@ -558,3 +558,5 @@ td code,th code{font-size:14px;color:var(--ink)}
 .log-body .rm-links span{width:auto;margin-right:4px}
 @media (min-width:860px){.log-item{grid-template-columns:190px 1fr;gap:24px}.log-item time{padding-top:26px}}
 @media (max-width:520px){.rm-legend li{grid-template-columns:1fr;gap:10px}.rm-card,.rm-col{padding:20px}.log-body{padding:18px}}
+
+.points code.addr{font-size:.86em;overflow-wrap:anywhere;color:var(--ink)}

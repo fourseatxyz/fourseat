@@ -76,7 +76,7 @@ Good to know:
 - The daily loss limit stops new buys. Prices can fall faster than a stop loss can sell, so you can lose more than any limit suggests.
 - Exits only work while Fourseat is running and the wallet is unlocked. After a restart, unlock it again.
 - If an exit fails, Fourseat tries again and accepts more slippage each time, up to 30%.
-- Fourseat takes a 1% fee on each real buy and sell, in ETH, inside the same transaction. Pons charges its own 1%, plus any creator tax.
+- Fourseat takes a 1% fee on each real buy and sell, in ETH, inside the same transaction. It goes to the Fourseat dev wallet `0x97728541D7877d803dD56C88461DfbB1a5C79b16`, set in `src/fees.ts`. Pons charges its own 1%, plus any creator tax.
 - To withdraw, open **Back up or withdraw**, show the private key and import the wallet into an app such as MetaMask. Agents have no way to withdraw.
 - Do not run two copies of Fourseat with the same wallet.
 

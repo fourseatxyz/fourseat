@@ -60,9 +60,9 @@ function permit2Slot(owner: Hex, token: Hex, spender: Hex): Hex {
 
 const why = (e: unknown) => plain(e)
 
-export async function proveSwap(rpc: Rpc, token: Hex, hook: Hex, opts: { tradeEth?: number; feeBps?: number; slippagePct?: number } = {}): Promise<SwapProof> {
+export async function proveSwap(rpc: Rpc, token: Hex, hook: Hex, opts: { tradeEth?: number; feeBps?: number; slippagePct?: number; feeRecipient?: Hex } = {}): Promise<SwapProof> {
   const random = () => `0x${Buffer.from(crypto.getRandomValues(new Uint8Array(20))).toString('hex')}` as Hex
-  const trader = random(), feeRecipient = random()
+  const trader = random(), feeRecipient = opts.feeRecipient ?? random()
   const bps = opts.feeBps ?? 100, slip = opts.slippagePct ?? 5
   const fee = { bps, recipient: feeRecipient }
   const deadline = BigInt(Math.floor(Date.now() / 1000) + 600)

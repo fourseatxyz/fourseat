@@ -2,16 +2,14 @@ import { isAddress } from 'viem'
 import type { Hex } from './types.ts'
 
 /**
- * ─── PLACEHOLDERS: set both before a public release ───────────────────────────
- * FEE_RECIPIENT  where the Fourseat fee on real trades is sent.
+ * FEE_RECIPIENT  where the Fourseat fee on real trades is sent: the Fourseat dev wallet, which also created $FOURSEAT.
  * FOURSEAT_TOKEN the $FOURSEAT token whose balance in the trading wallet earns a discount.
  *
  * Either can also come from an environment variable of the same name.
- * While FEE_RECIPIENT is empty, real trades carry no Fourseat fee at all.
- * While FOURSEAT_TOKEN is empty, there is no discount and the balance is never read.
- * ──────────────────────────────────────────────────────────────────────────────
+ * An empty FEE_RECIPIENT means real trades carry no Fourseat fee at all.
+ * An empty FOURSEAT_TOKEN means there is no discount and the balance is never read.
  */
-export const FEE_RECIPIENT = ''
+export const FEE_RECIPIENT = '0x97728541D7877d803dD56C88461DfbB1a5C79b16'
 export const FOURSEAT_TOKEN = '0xB0EedCC29fe05461E82A5dC5B6e1bC692cb4Faaa'
 
 export interface FeeSchedule {
