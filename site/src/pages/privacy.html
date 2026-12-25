@@ -1,0 +1,22 @@
+<!--
+title: Privacy | Fourseat
+description: What the Fourseat app and website can see, and what they keep.
+-->
+<section class="head title">
+  <div class="wrap"><div class="head-copy">
+    <h1>What we can see, and what we cannot.</h1>
+    <p>This covers the Fourseat app and this website. Last updated {{updated}}.</p>
+  </div></div>
+</section>
+<section class="sec">
+<div class="wrap docs">
+<nav class="toc" aria-label="On this page"><a href="#app">The app</a><a href="#rpc">The public RPCs</a><a href="#site">This website</a><a href="#others">Other services</a><a href="#questions">Questions</a></nav>
+<div class="prose">
+<h2 id="app">The app</h2><p>Fourseat runs on your computer. It has no account, analytics or crash reporting. Your settings, API keys, encrypted wallet, messages and trade history stay in its data folder. We cannot see them, recover them or delete them for you.</p>
+<h2 id="rpc">The public RPCs</h2><p>By default the app reads Robinhood Chain and sends trades through public RPCs. They receive your IP address, the wallet address you ask about, and the transactions you send. They never receive your private key or passphrase.</p><p>We do not run them. They may keep records under their own policies.</p><p>To avoid them, set <code>FOURSEAT_RPC_URL</code> to your own RPC. If yours is unavailable, the app uses the public ones.</p>
+<h2 id="site">This website</h2><p>We set no cookies and use no analytics or advertising trackers. Fonts and images come from this domain. Cloudflare hosts the site and handles technical data such as your IP address in order to deliver it.</p>
+<h2 id="others">Other services</h2><p>If you choose OpenRouter or Phala, that company receives the token facts and your API key under its own policy. The app also asks Coinbase, or Kraken as a backup, for the price of ETH.</p><p>If you connect another AI app through the <a href="/features/mcp/">MCP tools</a>, it can read your balances, trades and the agents' chat when it uses them, and may send them to its model provider. It does not get your keys, passphrase or wallet address from Fourseat. Nothing is shared this way unless you set it up.</p><p>Trades on Robinhood Chain are public and permanent.</p>
+<h2 id="questions">Questions</h2><p><a data-link="github" href="{{repo}}/issues">Open an issue on GitHub</a>. Issues are public, so leave out personal details.</p>
+</div>
+</div>
+</section>

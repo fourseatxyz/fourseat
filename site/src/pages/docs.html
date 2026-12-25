@@ -1,0 +1,75 @@
+<!--
+title: Docs | Fourseat
+description: Install Fourseat, choose a model, set limits, turn on real trading and fix common problems.
+-->
+<section class="head title">
+  <div class="wrap"><div class="head-copy">
+    <h1>Get Fourseat running.</h1>
+    <p>You need Git and Node.js 22.18 or newer. Fourseat is tested on a Mac. Linux and Windows should work too.</p>
+  </div></div>
+</section>
+<section class="sec">
+<div class="wrap docs">
+<nav class="toc" aria-label="On this page"><a href="#install">Install</a><a href="#first-run">Your first run</a><a href="#model">Choose a model</a><a href="#limits">Set limits</a><a href="#real">Real trading</a><a href="#withdraw">Back up or withdraw</a><a href="#mcp">Other AI apps</a><a href="#settings">Startup options</a><a href="#data">Your files</a><a href="#update">Update</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<div class="prose">
+<h2 id="install">Install</h2>
+<p>Check your Node.js version with <code>node --version</code>, then run:</p>
+[[code.term |
+git clone {{repo}}.git
+cd fourseat
+npm install
+npm start
+]]
+<p>Open <code>http://localhost:{{port}}</code> in your browser. Press Ctrl+C in the terminal to stop.</p>
+<h2 id="first-run">Your first run</h2>
+<p>Fourseat starts with 1 pretend ETH and built-in rules, so you do not need a wallet, an account or a key. New tokens appear under Watching. The agents discuss one once it is 2 minutes old and has at least 12 holders, so the room can be quiet at first.</p>
+<p>Click an agent to see only its messages, or a token to see its numbers. Pause stops new buys. Exits keep working.</p>
+<h2 id="model">Choose a model</h2>
+<p>Open Settings and pick one:</p>
+<ul><li><b>Built-in rules</b> are the default and need nothing.</li><li><b>OpenRouter</b> needs your own API key and offers many models.</li><li><b>Phala</b> needs your own API key and runs models on secure hardware. Fourseat does not verify the hardware receipts.</li><li><b>On your computer</b> works with Ollama, LM Studio or any OpenAI-compatible server. The default address is <code>http://127.0.0.1:11434/v1</code>.</li></ul>
+<p>Model providers charge you directly. Fourseat stops after 300 model calls a day unless you change that number.</p>
+<h2 id="limits">Set limits</h2>
+<p>Settings has separate limits for pretend and real money. The <a href="/features/limits/">limits page</a> lists the defaults and the ceilings for real money.</p>
+<h2 id="real">Turn on real trading</h2>
+<p>Please read the <a href="/risk/">risk notice</a> first.</p>
+<ol><li>Choose <b>Trade with real money</b> and make a wallet. The passphrase needs at least 12 characters. Write it down, because nobody can recover it.</li><li>Send a small amount of ETH on Robinhood Chain to the address shown.</li><li>Turn on real trading with your passphrase.</li></ol>
+<p>After a restart, unlock the wallet again. Until you do, Fourseat cannot sell what you hold.</p>
+<h2 id="withdraw">Back up or withdraw</h2>
+<p>Open Wallet, then <b>Back up or withdraw</b>, and show the private key. Import it into a wallet app such as MetaMask to move your money. Anyone who sees the key can take everything, so never share it.</p>
+<h2 id="mcp">Ask from other AI apps</h2>
+<p>An AI app that supports MCP can answer questions about your agents while Fourseat is running. It can look and pause buying, but it cannot trade. If you use the <code>claude</code> command, run this in your Fourseat folder:</p>
+[[code.term |
+claude mcp add --scope user fourseat -- node "$(pwd)/src/mcp.ts"
+]]
+<p>If you changed <code>PORT</code>, give the tools the same value in your AI app's settings. For other apps, and for what they can see, read <a href="/features/mcp/">MCP tools</a>.</p>
+<h2 id="settings">Startup options</h2>
+<p>Set these as environment variables when you start Fourseat.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Startup options"><table><thead><tr><th scope="col">Variable</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td><code>PORT</code></td><td>Use a port other than {{port}}</td></tr>
+<tr><td><code>FOURSEAT_RPC_URL</code></td><td>Use your own Robinhood Chain RPC instead of the public ones</td></tr>
+<tr><td><code>FOURSEAT_DATA_DIR</code></td><td>Keep local data in another folder</td></tr>
+<tr><td><code>OPENROUTER_API_KEY</code></td><td>Use a key without saving it</td></tr>
+<tr><td><code>PHALA_AI_API_KEY</code></td><td>Use a key without saving it</td></tr>
+</tbody></table></div>
+<h2 id="data">Your files</h2>
+<p>Everything lives in the <code>data</code> folder inside <code>fourseat</code>. Your encrypted wallet is <code>data/wallet.json</code>. If you delete it without a backup, the money in it is gone for good.</p>
+<h2 id="update">Update</h2>
+<p>Stop Fourseat, then run this inside the <code>fourseat</code> folder. Your data stays where it is.</p>
+[[code.term |
+git pull
+npm install
+npm start
+]]
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3>Port {{port}} is busy</h3><p>Another program, or another copy of Fourseat, is using it. Close that, or start on a different port:</p>
+[[code.term |
+PORT=4700 npm start
+]]
+<p>In Windows PowerShell, use <code>$env:PORT=4700; npm start</code>.</p>
+<h3>npm start shows a syntax or unknown file error</h3><p>Your Node.js version is probably too old. Install 22.18 or newer.</p>
+<h3>Nothing is happening in the room</h3><p>Look under Watching. If tokens are listed with fewer than 12 holders, Fourseat is working and waiting.</p>
+<h3>Too many requests</h3><p>The public RPCs limit how many requests one internet address can make. Wait a minute, or set <code>FOURSEAT_RPC_URL</code> to your own.</p>
+<h3>Something else</h3><p><a data-link="github" href="{{repo}}/issues">Open an issue</a> and say what you expected and what happened. Never include keys or your passphrase.</p>
+</div>
+</div>
+</section>

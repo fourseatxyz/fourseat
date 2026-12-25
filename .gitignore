@@ -1,0 +1,15 @@
+# Your local data: wallet, settings, trades. Never commit it.
+data/
+*.unreadable-*
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Tooling
+node_modules/
+.probe/
+*.log
+.DS_Store

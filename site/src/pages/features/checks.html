@@ -1,0 +1,53 @@
+<!--
+title: Safety checks | Fourseat
+description: Seven hard checks read from the chain. One failure is a veto that no model can overrule.
+-->
+<section class="head risk">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>Seven checks before anyone has an opinion.</h1>
+      <p>Fourseat reads the token from the chain first. If one check fails, Risk vetoes it and no model can overrule that.</p>
+    </div>
+    [[mascot risk]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Build a bad token.</h2><p class="lead">These are the same seven limits the app uses. Try to get something past Risk.</p></div>
+    <div class="demo">
+      <form class="controls" id="checks">
+        <div class="slide"><label for="c-tax">Creator tax</label><output for="c-tax"></output><input id="c-tax" name="tax" type="range" min="0" max="10" step="0.5" value="1"><small>Up to 3%</small></div>
+        <div class="slide"><label for="c-creator">Held by the creator</label><output for="c-creator"></output><input id="c-creator" name="creator" type="range" min="0" max="50" value="22"><small>Up to 10%</small></div>
+        <div class="slide"><label for="c-whale">Largest other holder</label><output for="c-whale"></output><input id="c-whale" name="whale" type="range" min="0" max="40" value="4"><small>Up to 8%</small></div>
+        <div class="slide"><label for="c-topten">Held by the top ten</label><output for="c-topten"></output><input id="c-topten" name="topten" type="range" min="0" max="100" value="31"><small>Up to 35%</small></div>
+        <div class="slide"><label for="c-early">Held by wallets from the first 3 seconds</label><output for="c-early"></output><input id="c-early" name="early" type="range" min="0" max="60" value="9"><small>Up to 20%</small></div>
+        <div class="slide"><label for="c-sells">Sells that went through</label><output for="c-sells"></output><input id="c-sells" name="sells" type="range" min="0" max="20" value="6"><small>At least 3</small></div>
+        <div class="slide"><label for="c-launches">Tokens this creator launched this week</label><output for="c-launches"></output><input id="c-launches" name="launches" type="range" min="1" max="12" value="1"><small>Up to 3</small></div>
+      </form>
+      [[verdict]]
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><h2>Why it works this way.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>A veto costs nothing</dt><dd>Checks run before the discussion, so no model call is spent on a token that already failed.</dd></div>
+      <div><dt>Checked twice</dt><dd>Numbers move while agents talk. The same seven checks run again right before a buy.</dd></div>
+      <div><dt>Token names are not trusted</dt><dd>Token names are written by strangers. Models are told to treat them as untrusted, and the checks ignore them completely.</dd></div>
+      <div><dt>You can read the rules</dt><dd>All seven fit in <a data-link="github" href="{{repo}}/blob/main/src/gates.ts">one short file</a>. Change them if you disagree.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec honest">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>What the checks cannot see.</h2></div>
+    <ul data-reveal-group>
+      <li><b>One person with many wallets</b>Holdings are counted per wallet. A careful insider can spread tokens out.</li>
+      <li><b>What happens next</b>A clean token can still drop to nothing a minute later.</li>
+      <li><b>The people behind it</b>Fourseat reads the chain. It does not read websites, social posts or promises.</li>
+      <li><b>Tokens it does not support</b>Only Pons v3 launches priced in ETH are watched.</li>
+    </ul>
+  </div>
+</section>
+<div class="wrap next-wrap">[[next limits]]</div>

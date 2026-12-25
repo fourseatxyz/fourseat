@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Fourseat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0A08'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C9A35B' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='5.5' r='2.4' fill='%232EC4B6'/%3E%3Ccircle cx='26.5' cy='16' r='2.4' fill='%239B7BFF'/%3E%3Ccircle cx='16' cy='26.5' r='2.4' fill='%23FF5A36'/%3E%3Ccircle cx='5.5' cy='16' r='2.4' fill='%23C6F432'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/table.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="p-knight" viewBox="0 0 32 32"><path d="M8 28h16v-2.6H8zM10.6 24.6h11.6c-.2-4.4-.9-8.4-2.6-11.3-.9-1.6-1.5-3.6-3-5.6l-.7 2.1-2.1-1.3c-3 1.9-5.7 4.9-6.7 8.6l1.9 1.8 3.1-1.6c.8 1.1.6 2.4-.5 3.7-.8 1-1.1 2.2-1 3.6z"/><circle cx="16.2" cy="12.4" r=".9" class="eye"/></symbol>
+      <symbol id="p-bishop" viewBox="0 0 32 32"><path d="M8 28h16v-2.6H8zM11 24.6h10c-.3-3.3-1.8-5.3-2.3-7.3 1.9-1.1 3-3 3-5.1 0-3-2.7-5.6-5.7-6.9-3 1.3-5.7 3.9-5.7 6.9 0 2.1 1.1 4 3 5.1-.5 2-2 4-2.3 7.3z"/><circle cx="16" cy="3.6" r="1.7"/><path d="m17.6 9.2-3 3.6" class="cut"/></symbol>
+      <symbol id="p-rook" viewBox="0 0 32 32"><path d="M8 28h16v-2.6H8zM10.4 24.6h11.2l-1.1-10H11.5zM9.4 13.6h13.2V6.4h-3v3h-2.3v-3h-2.6v3h-2.3v-3h-3z"/></symbol>
+      <symbol id="p-queen" viewBox="0 0 32 32"><path d="M8 28h16v-2.6H8zM11 24.6h10l-1.2-8.4h-7.6zM9.4 15.2h13.2l2.2-8.1-4.4 3.6-2.1-5.6L16 9.9l-2.3-4.8-2.1 5.6-4.4-3.6z"/><circle cx="7.2" cy="6.4" r="1.3"/><circle cx="24.8" cy="6.4" r="1.3"/><circle cx="16" cy="4.2" r="1.3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+      <symbol id="i-trades" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v3h-4a2 2 0 0 0 0 4h4v1a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle class="s1" cx="16" cy="5.5" r="2.4"/><circle class="s2" cx="26.5" cy="16" r="2.4"/><circle class="s3" cx="16" cy="26.5" r="2.4"/><circle class="s4" cx="5.5" cy="16" r="2.4"/></svg>
+      <span class="name">Fourseat</span>
+    </div>
+    <p class="pulse" id="pulse" role="status">Waking up</p>
+    <div class="top-actions">
+      <span class="money-badge" id="money-badge">Pretend money</span>
+      <button type="button" class="ghost" id="open-trades" aria-pressed="false"><svg class="icon"><use href="#i-trades"/></svg><span>Trades</span></button>
+      <button type="button" class="ghost" id="open-real"><svg class="icon"><use href="#i-wallet"/></svg><span>Trade with real money</span></button>
+      <button type="button" class="ghost icon-only" id="open-settings" aria-label="Settings" title="Settings"><svg class="icon"><use href="#i-gear"/></svg></button>
+      <button type="button" class="pause" id="pause"><svg class="icon"><use href="#i-pause"/></svg><span>Pause</span></button>
+    </div>
+  </header>
+  <p class="banner" id="banner" role="alert" hidden></p>
+
+  <main class="room" id="room">
+    <div class="left">
+      <nav class="panel crew" aria-labelledby="crew-title">
+        <header class="panel-head"><h2 id="crew-title">The crew</h2><span class="meta" id="crew-meta"></span></header>
+        <div class="crew-list" id="crew"></div>
+      </nav>
+      <section class="radar panel" aria-labelledby="radar-title">
+        <header class="panel-head">
+          <h2 id="radar-title">Launch radar</h2>
+          <span class="meta" id="radar-meta"></span>
+        </header>
+        <p class="radar-note" id="radar-note"></p>
+        <ol class="radar-list" id="radar-list"></ol>
+      </section>
+    </div>
+
+    <section class="center panel" aria-labelledby="chat-title">
+      <div class="stage" id="stage" aria-hidden="true"></div>
+      <header class="chat-head">
+        <span class="chat-faces" id="chat-faces"></span>
+        <div class="chat-title"><h2 id="chat-title">The table</h2><p id="chat-sub"></p></div>
+        <button type="button" class="ghost small-btn" id="show-all" hidden>Show everyone</button>
+      </header>
+      <div class="chat" id="chat" tabindex="0" aria-label="What the agents said"><div class="log" id="log"></div></div>
+      <button type="button" class="jump" id="jump" hidden>New messages</button>
+    </section>
+
+    <aside class="side">
+      <section class="panel book" aria-labelledby="book-title">
+        <header class="panel-head">
+          <h2 id="book-title">Balance</h2>
+          <span class="badge" id="book-badge">Pretend money</span>
+        </header>
+        <p class="balance" id="balance">-</p>
+        <p class="sub" id="balance-sub"></p>
+        <svg class="spark" id="spark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <p class="sub small" id="spark-note"></p>
+        <div class="split" id="book-split" hidden>
+          <button type="button" class="tab" data-book="pretend" aria-pressed="true">Pretend</button>
+          <button type="button" class="tab" data-book="real" aria-pressed="false">Real</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="pos-title">
+        <header class="panel-head"><h2 id="pos-title">Holding</h2><button type="button" class="link" id="sell-all" hidden>Sell all</button></header>
+        <div id="positions" class="positions"></div>
+      </section>
+      <section class="panel" aria-labelledby="watch-title">
+        <header class="panel-head"><h2 id="watch-title">Watching</h2><span class="meta" id="watch-meta"></span></header>
+        <div id="watch" class="watch"></div>
+      </section>
+      <p class="fineprint">New tokens are extremely risky and most lose nearly all their value. Fourseat is experimental software. Use only money you can afford to lose.</p>
+    </aside>
+  </main>
+
+  <section class="trades-page" id="trades-page" aria-labelledby="trades-title" hidden>
+    <header class="trades-head">
+      <button type="button" class="ghost" id="close-trades"><svg class="icon"><use href="#i-back"/></svg><span>Back to the table</span></button>
+      <h1 id="trades-title">Trades</h1>
+      <div class="split" id="trades-split" hidden>
+        <button type="button" class="tab" data-trades="pretend" aria-pressed="true">Pretend money</button>
+        <button type="button" class="tab" data-trades="real" aria-pressed="false">Real money</button>
+      </div>
+    </header>
+    <div class="trades-card panel" id="trades-card">
+      <dl class="trades-stats" id="trades-stats"></dl>
+      <div class="trades-table" id="trades-table" role="table" aria-label="Every buy and sell"></div>
+    </div>
+  </section>
+
+  <dialog id="token-sheet" class="sheet" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title">Token</h2><button type="button" class="ghost icon-only" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div id="sheet-body"></div>
+  </dialog>
+
+  <dialog id="real" class="sheet wide" aria-labelledby="real-title">
+    <header><h2 id="real-title">Trade with real money</h2><button type="button" class="ghost icon-only" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <ol class="steps" id="real-steps"></ol>
+    <div class="step-body">
+      <form id="real-form" autocomplete="off">
+        <h3 id="real-step-title"></h3>
+        <p class="lead" id="real-step-text"></p>
+        <div class="address" id="real-address" hidden><code></code><button type="button" class="ghost" id="copy-address">Copy</button></div>
+        <label class="field" id="f-pass"><span>Passphrase</span><input id="pass" type="password" autocomplete="new-password" maxlength="200"></label>
+        <label class="field" id="f-pass2"><span>Repeat passphrase</span><input id="pass2" type="password" autocomplete="new-password" maxlength="200"></label>
+        <label class="check" id="f-agree"><input type="checkbox" id="agree"><span id="agree-text"></span></label>
+        <p class="error" id="real-error" role="alert"></p>
+        <div class="row">
+          <button type="submit" class="solid" id="real-go"></button>
+          <button type="button" class="ghost" id="real-off" hidden>Turn real trading off</button>
+          <button type="button" class="ghost" id="real-lock" hidden>Lock wallet</button>
+        </div>
+      </form>
+      <details class="fold" id="fee-fold" hidden><summary id="fee-summary"></summary><dl class="facts" id="fee-facts"></dl><p class="small dim" id="fee-note"></p></details>
+      <details class="fold" id="backup-fold" hidden>
+        <summary>Back up or withdraw</summary>
+        <p class="small">The agents have no way to withdraw. To move funds out, show the private key and import it into a wallet app such as MetaMask. Anyone who sees this key can take everything in the wallet.</p>
+        <label class="field"><span>Passphrase</span><input id="export-pass" type="password" autocomplete="off" maxlength="200"></label>
+        <div class="row"><button type="button" class="ghost" id="export-go">Show private key</button><button type="button" class="ghost" id="export-copy" hidden>Copy key</button></div>
+        <code class="secret" id="export-key" hidden></code>
+        <p class="error" id="export-error" role="alert"></p>
+      </details>
+      <p class="small dim">Limits for real money are in Settings. Starting limits: 0.003 ETH a trade, 2 positions, 0.005 ETH daily loss. They can never go above 0.05 ETH, 5 positions and 0.1 ETH.</p>
+    </div>
+  </dialog>
+
+  <dialog id="settings" class="sheet wide" aria-labelledby="settings-title">
+    <form id="settings-form" autocomplete="off">
+      <header><h2 id="settings-title">Settings</h2><button type="button" class="ghost icon-only" data-close aria-label="Close without saving"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <fieldset>
+        <legend>AI model</legend>
+        <div class="providers" id="providers"></div>
+        <label class="field" data-show="key"><span>API key <button type="button" class="link" id="forget-key">Remove saved key</button></span><input id="api-key" type="password" autocomplete="off" maxlength="400"></label>
+        <label class="field" data-show="url"><span>Address</span><input id="base-url" spellcheck="false" maxlength="300"></label>
+        <label class="field" data-show="model"><span>Model name</span><input id="model" spellcheck="false" maxlength="120"></label>
+        <label class="field inline" data-show="model"><span>Most model calls per day</span><input id="calls" type="number" min="0" max="5000" step="1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Trading limits</legend>
+        <div class="split"><button type="button" class="tab" data-limits="pretend" aria-pressed="true">Pretend money</button><button type="button" class="tab" data-limits="real" aria-pressed="false">Real money</button></div>
+        <div class="limits" id="limits"></div>
+        <p class="small dim" id="limits-note"></p>
+        <button type="button" class="link" id="reset-pretend">Start over with 1 pretend ETH</button>
+      </fieldset>
+      <footer><p class="error" id="settings-error" role="alert"></p><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="solid">Save</button></footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="/table.js"></script>
+</body>
+</html>

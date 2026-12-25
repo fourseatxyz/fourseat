@@ -1,0 +1,52 @@
+<!--
+title: Real trading | Fourseat
+description: Optional real trades on Robinhood Chain from a separate, encrypted wallet that only you hold.
+-->
+<section class="head plain">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>Real trades, from a wallet only you hold.</h1>
+      <p>Real trading is off until you turn it on. It uses a new wallet, separate from any you already own.</p>
+    </div>
+    [[mascot trader]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Turning it on takes three deliberate steps.</h2></div>
+    <ol class="steps">
+      <li data-reveal><div><h3>Make a wallet</h3><p>Fourseat creates a new key and encrypts it with your passphrase on your computer. Nobody can recover a lost passphrase, so write it down.</p></div><div class="framed">[[shot wallet 1040 912 | The Make a trading wallet window, asking for a passphrase twice.]]</div></li>
+      <li data-reveal><div><h3>Send a little ETH</h3><p>Send it on Robinhood Chain, and only what you can afford to lose. The app notices when it arrives.</p></div><div class="aside"><span class="big">0.003 ETH</span><p>The most one real trade spends by default. Add a little extra for gas.</p></div></li>
+      <li data-reveal><div><h3>Turn on real trading</h3><p>Enter your passphrase again. The balance is then labelled Real money, and your real money limits apply.</p></div><p class="aside">After a restart the wallet is locked. Nothing is bought or sold until you unlock it again.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><h2>Careful with every transaction.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>Tested before sending</dt><dd>Each transaction is simulated first. If it would fail, it is not sent.</dd></div>
+      <div><dt>One at a time</dt><dd>Each transaction is saved to disk before it is sent, so a crash cannot repeat or forget a trade.</dd></div>
+      <div><dt>Narrow permissions</dt><dd>Uniswap's router may move only the amount of the token being sold, never an unlimited amount.</dd></div>
+      <div><dt>Records what really happened</dt><dd>Results come from the chain after confirmation, including gas, not from what was expected.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap pair">
+    <div data-reveal><p class="huge">[[fee]]</p></div>
+    <div class="h2-wrap" data-reveal><h2>One Fourseat fee on each buy and sell.</h2><p class="lead">It is paid in ETH inside the trade, and <a href="/token/">$FOURSEAT holders pay less</a>. Network gas, the 1% Pons fee and any creator tax are separate.</p></div>
+  </div>
+</section>
+<section class="sec honest">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Before you use real money.</h2></div>
+    <ul data-reveal-group>
+      <li><b>It has not been audited</b>No outside firm has reviewed the wallet or trading code. You can read all of it.</li>
+      <li><b>Most new tokens fail</b>Expect to lose what you put in.</li>
+      <li><b>Your computer matters</b>Anyone who controls it while the wallet is unlocked could take the funds.</li>
+      <li><b>Run one copy</b>Two copies of Fourseat using the same wallet will get in each other's way.</li>
+    </ul>
+  </div>
+</section>
+<div class="wrap next-wrap">[[next models]]</div>

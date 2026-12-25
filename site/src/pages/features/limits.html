@@ -1,0 +1,57 @@
+<!--
+title: Trading limits | Fourseat
+description: Trade size, open positions, daily loss, take profit, stop loss and time limits, all enforced in code.
+-->
+<section class="head trader">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>The agents can talk. The limits do not listen.</h1>
+      <p>Your limits are enforced in code, outside every model. A persuasive argument does not change them.</p>
+    </div>
+    [[mascot trader]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Move the price.</h2><p class="lead">Trader holds a token. See when the default rules make it sell.</p></div>
+    <div class="demo">
+      <form class="controls" id="exits">
+        <div class="slide"><label for="e-price">Price since buying</label><output for="e-price"></output><input id="e-price" name="price" type="range" min="-90" max="150" value="34"><small>Sells at +80% or -25%</small></div>
+        <div class="slide"><label for="e-time">Time held</label><output for="e-time"></output><input id="e-time" name="time" type="range" min="0" max="90" value="12"><small>Sells after 60 minutes</small></div>
+      </form>
+      [[verdict]]
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Real money gets smaller limits.</h2><p class="lead">You can change every limit in Settings. For real money, three of them have a ceiling that Settings cannot pass.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Default limits" data-reveal><table>
+      <thead><tr><th scope="col">Limit</th><th scope="col">Pretend money</th><th scope="col">Real money</th><th scope="col">Real money ceiling</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Most to spend on one token</th><td>0.02 ETH</td><td>0.003 ETH</td><td>0.05 ETH</td></tr>
+        <tr><th scope="row">Most tokens held at once</th><td>3</td><td>2</td><td>5</td></tr>
+        <tr><th scope="row">Stop buying after losing, per day</th><td>0.05 ETH</td><td>0.005 ETH</td><td>0.1 ETH</td></tr>
+        <tr><th scope="row">Exits</th><td colspan="2">+80%, -25% or 60 minutes</td><td></td></tr>
+        <tr><th scope="row">Skip buys that move the price over</th><td colspan="2">5%</td><td></td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap pair">
+    <div class="framed" data-reveal>[[shot limits 1036 1046 | Fourseat settings, showing the real money limits with their dollar values.]]</div>
+    <div class="h2-wrap" data-reveal><h2>Set in ETH, shown in dollars.</h2><p class="lead">Pretend and real money keep separate limits, so practicing with big numbers never changes what real trades can spend.</p></div>
+  </div>
+</section>
+<section class="sec honest">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>What limits cannot promise.</h2></div>
+    <ul data-reveal-group>
+      <li><b>An exact exit price</b>A price can fall faster than a sale goes through. You can lose more than 25% on a trade.</li>
+      <li><b>A hard cap on a bad day</b>The daily limit stops new buys. Tokens you already hold can still fall.</li>
+      <li><b>Exits while Fourseat is closed</b>Nothing is sold unless the app is running and, for real money, the wallet is unlocked.</li>
+      <li><b>A quick sale every time</b>If selling fails, Fourseat retries and accepts more slippage each time, up to 30%.</li>
+    </ul>
+  </div>
+</section>
+<div class="wrap next-wrap">[[next paper-trading]]</div>

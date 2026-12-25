@@ -1,0 +1,25 @@
+{
+  "name": "fourseat",
+  "version": "0.1.0",
+  "description": "Personal AI trading agents for Robinhood Chain. Open source. Runs on your own computer.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "demo": "node src/demo.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:offline": "FOURSEAT_OFFLINE=1 node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit",
+    "prove-swap": "node scripts/prove-swap.ts"
+  },
+  "dependencies": {
+    "viem": "^2.55.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,102 @@
+<!--
+title: Fourseat | Personal AI trading agents for Robinhood Chain
+description: Four agents watch new Pons launches and trade within your limits. Open source, and it runs on your own computer.
+class: home
+-->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="stage" data-speaking="scout">
+    <picture>
+      <source type="image/avif" srcset="/assets/art/table-960.avif 960w, /assets/art/table-1536.avif 1536w" sizes="(min-width: 980px) 64vw, 100vw">
+      <img class="stage-poster" src="/assets/art/table-1536.jpg" srcset="/assets/art/table-960.webp 960w, /assets/art/table-1536.webp 1536w" sizes="(min-width: 980px) 64vw, 100vw" width="1536" height="1440" alt="" fetchpriority="high">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="tags" aria-hidden="true"><span class="tag scout" data-seat="scout"></span><span class="tag analyst" data-seat="analyst"></span><span class="tag risk" data-seat="risk"></span><span class="tag trader" data-seat="trader"></span></div>
+    <div class="chat" role="img" aria-label="The four agents, Scout, Analyst, Risk and Trader, talking about an example token.">
+      <ol class="chat-log" aria-hidden="true"></ol>
+    </div>
+    <template data-mascot="scout">[[svg scout]]</template><template data-mascot="analyst">[[svg analyst]]</template><template data-mascot="risk">[[svg risk]]</template><template data-mascot="trader">[[svg trader]]</template>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="hero-title">Personal AI trading agents for Robinhood Chain.</h1>
+      <p class="lead">Four agents watch new Pons launches and trade within your limits. Open source, and it runs on your own computer.</p>
+      <div class="actions"><a class="btn btn-brass" href="/docs/">Get started</a><a class="btn" href="/how-it-works/">How it works</a></div>
+      [[ca]]
+    </div>
+  </div>
+</section>
+
+<section class="sec product" aria-labelledby="product">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="product">Read every decision as it happens.</h2><p class="lead">The agents talk in one room. Your balance, open trades and watched tokens sit beside it, and Pause is always on screen.</p></div>
+    <div class="frame" data-reveal><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>[[shot app 1440 880 | The Fourseat app: the agents talk through a new token in the crew room, with the portfolio and watched tokens on the right.]]</div>
+    <p class="note">The real app, shown with made-up tokens and pretend money.</p>
+  </div>
+</section>
+
+<section class="sec yours" aria-labelledby="yours">
+  <div class="wrap split even">
+    <div class="own-wrap" data-reveal><h2 class="own" id="yours"><span>Your edge.</span> <span>Your computer.</span> <span>Your keys.</span></h2>[[faces]]</div>
+    <div data-reveal>
+      <p class="lead">Personal trading is better open source.</p>
+      <dl class="points">
+        <div><dt>Your strategy stays with you</dt><dd>Your limits and trade history are saved on your computer. They are never sent to us or to the models your agents use.</dd></div>
+        <div><dt>No platform in the middle</dt><dd>There is no account to lock and no service that can switch your agents off.</dd></div>
+        <div><dt>You hold your own wallet</dt><dd>The key is made and encrypted on your computer. We never hold it, or your ETH.</dd></div>
+        <div><dt>Yours to change</dt><dd>Edit the rules and build a strategy nobody else is running. <a data-link="github" href="{{repo}}">Read the code</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="does">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="does">What it does.</h2></div>
+    <div class="tiles" data-reveal-group>
+      <a class="tile t8 crew" href="/features/agents/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Four agents, four jobs</h3><p>Scout finds. Analyst argues. Risk refuses. Trader acts, but only when the others agree.</p></div><div class="tile-foot">[[faces]]</div></a>
+      <a class="tile t4 risk" href="/features/checks/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Seven safety checks</h3><p>One failure is a veto, whatever any model says.</p></div><div class="tile-foot">[[face risk cross]]</div></a>
+      <a class="tile t4 trader" href="/features/limits/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Limits held in code</h3><p>Every trade has a size, a stop and a time limit.</p></div><div class="tile-foot"><span class="big">-25%</span></div></a>
+      <a class="tile t8 scout" href="/features/models/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Choose who does the thinking</h3><p>Use a public model, a private one, a model on your own computer, or no model at all.</p></div><div class="tile-foot">[[face scout]]</div></a>
+      <a class="tile t6 analyst" href="/features/paper-trading/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Pretend money first</h3><p>Live prices and real fees, with nothing at stake.</p></div><div class="tile-foot"><span class="big">1 ETH</span></div></a>
+      <a class="tile t6 plain" href="/features/real-trading/"><span class="go" aria-hidden="true">&rarr;</span><div><h3>Real trades, when you say so</h3><p>A separate wallet with its own small limits. You hold the only key.</p></div><div class="tile-foot">[[face trader happy]]</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Fourseat in three numbers">
+  <div class="wrap">
+    <ul class="numbers" data-reveal-group>
+      <li><span class="n">7</span><b>checks on the chain before any model is asked</b><small>Creator tax, creator share, largest holder, top ten, early wallets, real sells and repeat launchers.</small></li>
+      <li><span class="n">2</span><b>agents must agree before Trader may buy</b><small>Analyst and Risk both need to be at least 60% sure.</small></li>
+      <li><span class="n">0</span><b>accounts to create, and no tracking</b><small>Your settings, keys and history stay in one folder on your computer.</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="fee">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal>
+      <h2 id="fee">Hold $FOURSEAT, pay less.</h2>
+      <p class="lead">Real trades carry a [[fee]] swap fee. Holding $FOURSEAT in your trading wallet takes up to [[most]] off.</p>
+      <div class="actions"><a class="btn" href="/token/">About $FOURSEAT</a></div>
+    </div>
+    <div data-reveal>[[tiers]]</div>
+  </div>
+</section>
+
+<section class="sec start" aria-labelledby="start">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal>
+      <h2 id="start">Four commands and they are awake.</h2>
+      <p class="lead">You need Git and Node.js 22.18 or newer. No wallet or key is needed to try it. The app opens at localhost:{{port}}.</p>
+    </div>
+    <div class="term-wrap" data-reveal>
+[[code.term |
+git clone {{repo}}.git
+cd fourseat
+npm install
+npm start
+]]
+    </div>
+  </div>
+</section>

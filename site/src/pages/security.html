@@ -1,0 +1,58 @@
+<!--
+title: Security | Fourseat
+description: How Fourseat protects your wallet and keys, what it sends over the internet, and what it does not protect against.
+-->
+<section class="head plain">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>What protects you, and what does not.</h1>
+      <p>Fourseat runs on your computer, and all of its code is public. It has not had an independent audit.</p>
+    </div>
+    [[mascot risk]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><h2>How it is built.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>Your wallet is encrypted</dt><dd>The key is sealed with AES-256-GCM, using your passphrase through scrypt. It is in memory only while the wallet is unlocked.</dd></div>
+      <div><dt>Your main wallet stays out</dt><dd>Fourseat makes its own wallet. There is no way to import another one, so your main key never ends up here.</dd></div>
+      <div><dt>Only your computer can connect</dt><dd>The app listens on 127.0.0.1 and rejects requests from other websites.</dd></div>
+      <div><dt>Private files</dt><dd>On Mac and Linux, only your user account can read the data folder. API keys are never sent back to the browser.</dd></div>
+      <div><dt>Agents cannot withdraw</dt><dd>Models return an opinion as text. They have no tools, no key and no function that sends money out.</dd></div>
+      <div><dt>One direct dependency</dt><dd>The app relies on viem, a widely used Ethereum library, and the parts it brings along.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Everything Fourseat talks to.</h2></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Network connections" data-reveal><table>
+      <thead><tr><th scope="col">Service</th><th scope="col">Why</th><th scope="col">What it can see</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PublicNode, dRPC and Daybreak, or your own RPC</th><td>To read the chain and send trades</td><td>Your IP address, wallet address and transactions</td></tr>
+        <tr><th scope="row">The public Robinhood Chain RPC</th><td>As a backup when those are unavailable</td><td>The same</td></tr>
+        <tr><th scope="row">Your model provider</th><td>For opinions, if you choose one</td><td>Your IP address, API key and public token facts</td></tr>
+        <tr><th scope="row">An AI app you connect with MCP</th><td>To answer your questions, if you set it up</td><td>Your balances, trades and the agents' chat. Never your keys or wallet address</td></tr>
+        <tr><th scope="row">Coinbase, or Kraken as a backup</th><td>To show dollar values</td><td>Your IP address</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+<section class="sec honest">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>What it does not protect against.</h2></div>
+    <ul data-reveal-group>
+      <li><b>A compromised computer</b>Software that controls your computer can read an unlocked wallet or record your passphrase.</li>
+      <li><b>Bugs</b>This is young software without an outside audit. Keep the amounts small.</li>
+      <li><b>Bad tokens</b>The checks catch common problems, not every trick.</li>
+      <li><b>Other AI apps you connect</b>Token names are written by strangers and could try to trick an AI that reads them. The <a href="/features/mcp/">MCP tools</a> cannot trade, but the app you connect may have other tools that can.</li>
+      <li><b>A lost passphrase</b>There is no reset. Without it or your private key, the money cannot be reached.</li>
+    </ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap pair">
+    <div class="h2-wrap" data-reveal><h2>Found a problem?</h2></div>
+    <p class="lead" data-reveal>For a security problem, please do not post the details in public. <a data-link="github" href="{{repo}}/issues">Open an issue</a> that only asks for a private way to talk. Never send anyone your key or passphrase. We will not ask for them.</p>
+  </div>
+</section>

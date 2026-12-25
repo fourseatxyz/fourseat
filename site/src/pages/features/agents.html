@@ -1,0 +1,45 @@
+<!--
+title: The four agents | Fourseat
+description: Scout, Analyst, Risk and Trader each have one job. See who does what and whose vote counts.
+-->
+<section class="head crew">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>Four agents, four different jobs.</h1>
+      <p>They share one chat room and you can read all of it. Only two of them get a vote, and only one can trade.</p>
+    </div>
+    [[mascot crew]]
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Meet the crew.</h2></div>
+    <div class="crew-grid">
+      <article class="card scout" data-reveal><div class="card-who">[[face scout]]<h3>Scout</h3></div><div class="card-body"><p class="job">Finds new Pons launches and says what caught its eye.</p><dl><div><dt>Picks</dt><dd>Tokens between 2 and 90 minutes old with at least 12 holders. The most widely held one goes first.</dd></div><div><dt>Cannot</dt><dd>Approve a trade. Scout gives a first view, and that view is not a vote.</dd></div></dl></div></article>
+      <article class="card analyst" data-reveal><div class="card-who">[[face analyst]]<h3>Analyst</h3></div><div class="card-body"><p class="job">Tests what Scout said against the numbers.</p><dl><div><dt>Weighs</dt><dd>Demand, selling pressure, how far the price already ran and how widely the token is held.</dd></div><div><dt>Votes</dt><dd>Trade or pass, with how sure it is. Anything under 60% counts as a no.</dd></div></dl></div></article>
+      <article class="card risk" data-reveal><div class="card-who">[[face risk cross]]<h3>Risk</h3></div><div class="card-body"><p class="job">Looks for the reason not to trade.</p><dl><div><dt>Vetoes</dt><dd>Any token that fails one of seven hard checks. That veto is code, not an opinion.</dd></div><div><dt>Votes</dt><dd>Last. It is told to say yes only if losing the full amount would be acceptable.</dd></div></dl></div></article>
+      <article class="card trader" data-reveal><div class="card-who">[[face trader happy]]<h3>Trader</h3></div><div class="card-body"><p class="job">Buys, watches and sells. It never asks a model.</p><dl><div><dt>Buys</dt><dd>Only with two yes votes, a second pass of the checks and room inside your limits.</dd></div><div><dt>Sells</dt><dd>On take profit, stop loss or time. Pausing stops new buys, but exits keep working.</dd></div></dl></div></article>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Try the vote.</h2><p class="lead">Set what Analyst and Risk think. Trader follows this rule every time.</p></div>
+    <div class="demo">
+      <form class="controls" id="vote">
+        <div class="slide"><label class="check"><input type="checkbox" name="analystYes" checked> Analyst would buy</label></div>
+        <div class="slide"><label for="v-a">How sure Analyst is</label><output for="v-a"></output><input id="v-a" name="analyst" type="range" min="0" max="100" value="72"></div>
+        <div class="slide"><label class="check"><input type="checkbox" name="riskYes" checked> Risk would buy</label></div>
+        <div class="slide"><label for="v-r">How sure Risk is</label><output for="v-r"></output><input id="v-r" name="risk" type="range" min="0" max="100" value="54"></div>
+      </form>
+      [[verdict]]
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap pair wide">
+    <div class="h2-wrap" data-reveal><h2>Every trade keeps its reason.</h2><p class="lead">The Trades page lists each buy and sell with why it happened and what it made or lost.</p></div>
+    <div class="framed" data-reveal>[[shot trades 1464 1072 | The Trades page with made-up tokens. Each buy and sell shows its amount, result and reason.]]</div>
+  </div>
+</section>
+<div class="wrap next-wrap">[[next checks]]</div>

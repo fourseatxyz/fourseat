@@ -1,0 +1,67 @@
+<!--
+title: MCP tools | Fourseat
+description: Ask Claude, Cursor or another AI app what your trading agents are doing. It can look and pause, but never trade.
+-->
+<section class="head analyst">
+  <div class="wrap">
+    <div class="head-copy">
+      <h1>Ask your AI about your agents.</h1>
+      <p>Connect Fourseat to an AI app that supports MCP. It can look around and pause buying. It cannot trade.</p>
+    </div>
+    [[mascot analyst]]
+  </div>
+</section>
+<section class="sec" id="ask-demo">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>What would you ask?</h2></div>
+    <div class="demo">
+      <div class="controls"><div class="pick" role="group" aria-label="Question"><button type="button" value="new">What is new on Pons?</button><button type="button" value="check">Does ZED pass the checks?</button><button type="button" value="why">Why did Risk refuse ZED?</button><button type="button" value="day">How did my agents do today?</button><button type="button" value="pause">Stop buying.</button><button type="button" value="buy">Buy NAPCAT for me.</button></div><p>Example answers with made-up tokens and numbers. Your AI app writes its own words from what Fourseat tells it.</p></div>
+      [[verdict]]
+    </div>
+  </div>
+</section>
+<section class="sec start">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><h2>Connect it.</h2><p class="lead">Get the latest Fourseat and start it. Then tell your AI app where to find it.</p><p>If the app cannot find Node.js, replace <code>node</code> with the path that <code>which node</code> prints.</p></div>
+    <div class="ways" data-reveal>
+      <h3>With the claude command</h3><p>Run this in your Fourseat folder.</p>
+[[code.term |
+claude mcp add --scope user fourseat -- node "$(pwd)/src/mcp.ts"
+]]
+      <h3>With a config file</h3><p>Cursor and many other apps use this. Put in your own path.</p>
+[[code |
+{
+  "mcpServers": {
+    "fourseat": {
+      "command": "node",
+      "args": ["/full/path/to/fourseat/src/mcp.ts"]
+    }
+  }
+}
+]]
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="sec-head" data-reveal><h2>It can look, not touch.</h2></div>
+    <dl class="points" data-reveal>
+      <div><dt>Five tools</dt><dd>New launches, a token check, the agents' debate, your portfolio, and pause.</dd></div>
+      <div><dt>No way to trade</dt><dd>There is no tool to buy, sell, change a limit or use the wallet.</dd></div>
+      <div><dt>Pause works one way</dt><dd>Another AI can stop new buys. Only you can resume, in the Fourseat app.</dd></div>
+      <div><dt>Your keys stay out</dt><dd>These tools never share your keys, passphrase or wallet address.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec honest">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Before you connect one.</h2></div>
+    <ul data-reveal-group>
+      <li><b>It can see your money</b>The AI app can read your balances, trades and the agents' chat, and may send them to its model provider.</li>
+      <li><b>Strangers name the tokens</b>A name could try to trick an AI. Be careful if the same app can also spend money or run commands.</li>
+      <li><b>It only knows new launches</b>Token checks cover Pons launches from about the last two hours. For the rest it says it does not know.</li>
+      <li><b>Fourseat has to be running</b>The tools ask the app on your computer. If it is closed, there is nothing to ask.</li>
+    </ul>
+  </div>
+</section>
+<div class="wrap next-wrap">[[next agents]]</div>
