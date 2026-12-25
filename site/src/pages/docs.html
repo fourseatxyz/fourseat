@@ -37,10 +37,7 @@ npm start
 <h2 id="withdraw">Back up or withdraw</h2>
 <p>Open Wallet, then <b>Back up or withdraw</b>, and show the private key. Import it into a wallet app such as MetaMask to move your money. Anyone who sees the key can take everything, so never share it.</p>
 <h2 id="mcp">Ask from other AI apps</h2>
-<p>An AI app that supports MCP can answer questions about your agents while Fourseat is running. It can look and pause buying, but it cannot trade. If you use the <code>claude</code> command, run this in your Fourseat folder:</p>
-[[code.term |
-claude mcp add --scope user fourseat -- node "$(pwd)/src/mcp.ts"
-]]
+<p>An AI app that supports MCP can answer questions about your agents while Fourseat is running. It can look and pause buying, but it cannot trade. Add Fourseat to your AI app's MCP settings.</p>
 <p>If you changed <code>PORT</code>, give the tools the same value in your AI app's settings. For other apps, and for what they can see, read <a href="/features/mcp/">MCP tools</a>.</p>
 <h2 id="settings">Startup options</h2>
 <p>Set these as environment variables when you start Fourseat.</p>

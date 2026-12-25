@@ -112,7 +112,7 @@ Keys are saved in `data/config.json`, which only your user account can read, and
 
 ## Use it from other AI apps
 
-Fourseat has MCP tools, so an AI app such as Claude or Cursor can answer questions like "Why did Risk say no to this token?" while Fourseat is running.
+Fourseat has MCP tools, so an AI app such as Cursor can answer questions like "Why did Risk say no to this token?" while Fourseat is running.
 
 | Tool | What it does |
 | --- | --- |
@@ -124,13 +124,7 @@ Fourseat has MCP tools, so an AI app such as Claude or Cursor can answer questio
 
 There are no tools to buy, sell, change a limit or use the wallet.
 
-If you use the `claude` command, run this in the Fourseat folder:
-
-```bash
-claude mcp add --scope user fourseat -- node "$(pwd)/src/mcp.ts"
-```
-
-For apps that use a JSON config, use the full path to your Fourseat folder:
+Add Fourseat to your AI app's MCP config, with the full path to your Fourseat folder:
 
 ```json
 {

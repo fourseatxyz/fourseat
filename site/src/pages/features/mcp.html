@@ -1,6 +1,6 @@
 <!--
 title: MCP tools | Fourseat
-description: Ask Claude, Cursor or another AI app what your trading agents are doing. It can look and pause, but never trade.
+description: Ask Cursor or another AI app what your trading agents are doing. It can look and pause, but never trade.
 -->
 <section class="head analyst">
   <div class="wrap">
@@ -24,10 +24,6 @@ description: Ask Claude, Cursor or another AI app what your trading agents are d
   <div class="wrap split">
     <div class="sec-head" data-reveal><h2>Connect it.</h2><p class="lead">Get the latest Fourseat and start it. Then tell your AI app where to find it.</p><p>If the app cannot find Node.js, replace <code>node</code> with the path that <code>which node</code> prints.</p></div>
     <div class="ways" data-reveal>
-      <h3>With the claude command</h3><p>Run this in your Fourseat folder.</p>
-[[code.term |
-claude mcp add --scope user fourseat -- node "$(pwd)/src/mcp.ts"
-]]
       <h3>With a config file</h3><p>Cursor and many other apps use this. Put in your own path.</p>
 [[code |
 {
