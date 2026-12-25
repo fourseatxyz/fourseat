@@ -1,111 +1,247 @@
 {
   "statuses": {
-    "live": ["Live", "You can use it today."],
-    "running": ["Running", "It is happening now and ends on its own."],
-    "built": ["Built", "The code is written and tested, but it is not switched on yet."],
-    "planned": ["Planned", "Decided, not started."]
+    "live": [
+      "Live",
+      "You can use it today."
+    ],
+    "running": [
+      "Running",
+      "It is happening now and ends on its own."
+    ],
+    "built": [
+      "Built",
+      "The code is written and tested, but it is not switched on yet."
+    ],
+    "planned": [
+      "Planned",
+      "Decided, not started."
+    ]
   },
   "r1": [
     {
-      "id": "app", "tone": "scout", "status": "live",
+      "id": "app",
+      "tone": "scout",
+      "status": "live",
       "title": "The app: pretend money and real trading",
       "body": "Fourseat runs on your own computer. It trades new Pons launches with pretend ETH at live prices, or with real ETH from a separate wallet that you hold, inside limits set in code.",
-      "links": [["Pretend money", "/features/paper-trading/"], ["Real trading", "/features/real-trading/"], ["The code", "{{repo}}/blob/main/src/real.ts"]]
+      "links": [
+        [
+          "Pretend money",
+          "/features/paper-trading/"
+        ],
+        [
+          "Real trading",
+          "/features/real-trading/"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/src/real.ts"
+        ]
+      ]
     },
     {
-      "id": "checks", "tone": "risk", "status": "live",
+      "id": "checks",
+      "tone": "risk",
+      "status": "live",
       "title": "Seven checks before any model",
       "body": "Creator tax, creator share, largest holder, top ten, early wallets, real sells and repeat launchers, read from the chain. One failure is a veto that no model can overrule.",
-      "links": [["Safety checks", "/features/checks/"], ["The code", "{{repo}}/blob/main/src/gates.ts"]]
+      "links": [
+        [
+          "Safety checks",
+          "/features/checks/"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/src/gates.ts"
+        ]
+      ]
     },
     {
-      "id": "vote", "tone": "analyst", "status": "live",
+      "id": "vote",
+      "tone": "analyst",
+      "status": "live",
       "title": "The four-seat vote",
       "body": "Scout brings a launch, Analyst and Risk argue it, and Trader buys only when Analyst and Risk both lean buy at 60% or more.",
-      "links": [["The four agents", "/features/agents/"], ["The code", "{{repo}}/blob/main/src/seats.ts"]]
+      "links": [
+        [
+          "The four agents",
+          "/features/agents/"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/src/seats.ts"
+        ]
+      ]
     },
     {
-      "id": "mcp", "tone": "trader", "status": "live",
+      "id": "mcp",
+      "tone": "trader",
+      "status": "live",
       "title": "MCP tools",
       "body": "Other AI apps can read your launches, the agents' debate, balances and trades over MCP, and pause buying. They cannot buy, sell or touch the wallet.",
-      "links": [["MCP tools", "/features/mcp/"], ["The code", "{{repo}}/blob/main/src/mcp.ts"]]
+      "links": [
+        [
+          "MCP tools",
+          "/features/mcp/"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/src/mcp.ts"
+        ]
+      ]
     },
     {
-      "id": "fee", "tone": "analyst", "status": "built",
+      "id": "fee",
+      "tone": "analyst",
+      "status": "built",
       "title": "$FOURSEAT fee discount",
       "body": "The app reads the $FOURSEAT in your trading wallet and takes up to 50% off the Fourseat fee on real trades. The fee itself is not switched on in the public code yet, because no fee wallet is set, so today a real trade pays no Fourseat fee at all.",
-      "links": [["$FOURSEAT", "/token/"], ["The code", "{{repo}}/blob/main/src/fees.ts"]]
+      "links": [
+        [
+          "$FOURSEAT",
+          "/token/"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/src/fees.ts"
+        ]
+      ]
     },
     {
-      "id": "github", "tone": "plain", "status": "live",
+      "id": "github",
+      "tone": "plain",
+      "status": "live",
       "title": "Public code on GitHub",
       "body": "The app, this website and the Telegram bot are public under the MIT license. Read it, run it, or change it.",
-      "links": [["Source code", "{{repo}}"], ["MIT license", "{{repo}}/blob/main/LICENSE"]]
+      "links": [
+        [
+          "Source code",
+          "{{repo}}"
+        ],
+        [
+          "MIT license",
+          "{{repo}}/blob/main/LICENSE"
+        ]
+      ]
     },
     {
-      "id": "burn", "tone": "risk", "status": "live",
+      "id": "burn",
+      "tone": "risk",
+      "status": "live",
       "title": "Dev tokens burned",
       "body": "The creator wallet sent all of its 15.7 million $FOURSEAT to the zero address in two transactions. The total supply went down from 1 billion to about 984.29 million.",
-      "links": [["First burn", "https://robinhoodchain.blockscout.com/tx/0x175cdcf6563e51e9f697979f812c2424fa6c792668fbb09eac3576b0ccb2e57e"], ["Second burn", "https://robinhoodchain.blockscout.com/tx/0x7667dd2439504cf88d6f5c4c7484262d984852a0a824117452e492f9df14abbb"]]
+      "links": [
+        [
+          "First burn",
+          "https://robinhoodchain.blockscout.com/tx/0x175cdcf6563e51e9f697979f812c2424fa6c792668fbb09eac3576b0ccb2e57e"
+        ],
+        [
+          "Second burn",
+          "https://robinhoodchain.blockscout.com/tx/0x7667dd2439504cf88d6f5c4c7484262d984852a0a824117452e492f9df14abbb"
+        ]
+      ]
     },
     {
-      "id": "telegram", "tone": "scout", "status": "live",
+      "id": "telegram",
+      "tone": "scout",
+      "status": "live",
       "title": "Telegram bot and buy alerts",
       "body": "@fourseatxyz_bot answers in private chats and in the group. Every $FOURSEAT buy of 0.001 ETH or more is posted in the group's Buys & Launches room.",
-      "links": [["The bot", "https://t.me/fourseatxyz_bot"], ["The group", "https://t.me/fourseatxyzchat"]]
+      "links": [
+        [
+          "The bot",
+          "https://t.me/fourseatxyz_bot"
+        ],
+        [
+          "The group",
+          "https://t.me/fourseatxyzchat"
+        ]
+      ]
     }
   ],
   "r2": [
     {
-      "id": "results", "column": "flying", "status": "planned",
+      "id": "results",
+      "column": "flying",
+      "status": "planned",
       "title": "Public test: four seats against one rule",
       "body": "Two pretend copies of the app trade the same live launches for 48 hours. One has an AI model in the seats, the other only the built-in rules. The page shows progress until the end, then every finished trade, whoever wins.",
       "links": []
     },
     {
-      "id": "check", "column": "flying", "status": "live",
+      "id": "check",
+      "column": "flying",
+      "status": "live",
       "title": "/check in Telegram",
       "body": "Send /check and a token address to the bot, in a private chat or in the group, and get the seven checks on any Pons launch with a pass or a veto for each. When the public RPC is too busy to read the creator's past week, that check shows a question mark instead of a guess.",
-      "links": [["Try it", "https://t.me/fourseatxyz_bot"], ["The code", "{{repo}}/blob/main/site/worker.src.js"]]
+      "links": [
+        [
+          "Try it",
+          "https://t.me/fourseatxyz_bot"
+        ],
+        [
+          "The code",
+          "{{repo}}/blob/main/site/worker.src.js"
+        ]
+      ]
     },
     {
-      "id": "changes", "column": "flying", "status": "planned",
+      "id": "changes",
+      "column": "flying",
+      "status": "live",
       "title": "A page of latest changes",
       "body": "Every change in one list, newest first, each with the commit or the transaction that proves it.",
-      "links": []
+      "links": [
+        [
+          "See it",
+          "/changes/"
+        ]
+      ]
     },
     {
-      "id": "daily_report", "column": "flying", "status": "planned",
+      "id": "daily_report",
+      "column": "flying",
+      "status": "planned",
       "title": "Daily table report",
       "body": "Once a day, a short report in the Telegram channel from a pretend copy of the table: launches read, how many each check vetoed, and every trade.",
       "links": []
     },
     {
-      "id": "buyback", "column": "next", "status": "planned",
+      "id": "buyback",
+      "column": "next",
+      "status": "planned",
       "title": "Weekly buyback and burn",
       "body": "Once a week, part of the $FOURSEAT creator fees buys $FOURSEAT back and sends it to the dead address, each time with its transaction.",
       "links": []
     },
     {
-      "id": "feed", "column": "next", "status": "planned",
+      "id": "feed",
+      "column": "next",
+      "status": "planned",
       "title": "A \"passed all seven\" launch feed",
       "body": "A room in the Telegram group that shows a new Pons launch only when it passes all seven checks, with its numbers. A filter, not a tip.",
       "links": []
     },
     {
-      "id": "mcp_dir", "column": "next", "status": "planned",
+      "id": "mcp_dir",
+      "column": "next",
+      "status": "planned",
       "title": "Listed in MCP directories",
       "body": "The Fourseat MCP tools listed in public MCP directories, so other AI apps can find them.",
       "links": []
     },
     {
-      "id": "browser", "column": "later", "status": "planned",
+      "id": "browser",
+      "column": "later",
+      "status": "planned",
       "title": "A browser version",
       "body": "The table with pretend money in a web page. Nothing to install.",
       "links": []
     },
     {
-      "id": "season", "column": "later", "status": "planned",
+      "id": "season",
+      "column": "later",
+      "status": "planned",
       "title": "Season 1 leaderboard",
       "body": "Pretend-money results that people choose to share, ranked over one season.",
       "links": []

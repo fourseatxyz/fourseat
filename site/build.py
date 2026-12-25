@@ -281,7 +281,7 @@ def footer():
     feats = [(f'/features/{f[0]}/', f[2], '') for f in FEATURES]
     learn = [('/how-it-works/', 'How it works', ''), ('/docs/', 'Docs', ''), ('/docs/#troubleshooting', 'Troubleshooting', ''), ('/faq/', 'FAQ', '')]
     proj = [('/token/', '$FOURSEAT', ''), ('/roadmap/', 'Roadmap', ''), (REPO, 'Source code', 'github'), (f'{REPO}/issues', 'Report a problem', 'github'),
-            (f'{REPO}/commits/main', 'Latest changes', 'github'), (f'{REPO}/blob/main/LICENSE', 'MIT license', 'github')]
+            ('/changes/', 'Latest changes', ''), (f'{REPO}/blob/main/LICENSE', 'MIT license', 'github')]
     trust = [('/security/', 'Security', ''), ('/risk/', 'Risk notice', ''), ('/privacy/', 'Privacy', ''), ('/terms/', 'Terms', '')]
     official = [(SITE + '/', 'fourseat.xyz', ''), (LINKS['x'] or '#', 'X', 'x'), (LINKS['telegram'] or '#', 'Telegram', 'telegram'),
                 (BUY or LINKS['pons'] or 'https://ponsfamily.com', 'Pons', 'pons')]

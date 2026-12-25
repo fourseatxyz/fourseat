@@ -1,0 +1,44 @@
+[
+  {
+    "id": "roadmap", "date": "2026-12-25", "tone": "plain",
+    "title": "A roadmap page",
+    "body": "Roadmap 1 lists what already works, each item with a link to check it. Roadmap 2 lists what comes next in three columns, Flying, Next and Later, in order and with no dates.",
+    "proof": [["Commit 52570f7", "https://github.com/fourseatxyz/fourseat/commit/52570f73313135500b952e0c80da2b4ed595c1f8"], ["The page", "/roadmap/"]]
+  },
+  {
+    "id": "check", "date": "2026-12-25", "tone": "risk",
+    "title": "/check in Telegram",
+    "body": "Send /check and any Pons token address to @fourseatxyz_bot, in a private chat or in the group. It reads the token from Robinhood Chain and answers with the same seven checks and limits as the app, a pass or a veto for each. If the public RPC is too busy to read the creator's past week, that one check shows a question mark.",
+    "proof": [["Commit 442cdeb", "https://github.com/fourseatxyz/fourseat/commit/442cdeb8c3d60d89a261b65d2842f248636bd58e"], ["Try it", "https://t.me/fourseatxyz_bot"]]
+  },
+  {
+    "id": "mcp-setup", "date": "2026-12-25", "tone": "analyst",
+    "title": "One MCP setup for any app",
+    "body": "The docs, the FAQ and the README now show a single MCP config that works in any app that speaks MCP.",
+    "proof": [["Commit 0cfe6a9", "https://github.com/fourseatxyz/fourseat/commit/0cfe6a9d510795c0112146c3cb5db525275948fb"]]
+  },
+  {
+    "id": "burn", "date": "2026-12-25", "tone": "risk",
+    "title": "Dev tokens burned",
+    "body": "The creator wallet sent all of its 15.7 million $FOURSEAT to the zero address in two transactions. The total supply went down from 1 billion to about 984.29 million.",
+    "proof": [["First burn", "https://robinhoodchain.blockscout.com/tx/0x175cdcf6563e51e9f697979f812c2424fa6c792668fbb09eac3576b0ccb2e57e"], ["Second burn", "https://robinhoodchain.blockscout.com/tx/0x7667dd2439504cf88d6f5c4c7484262d984852a0a824117452e492f9df14abbb"]]
+  },
+  {
+    "id": "token", "date": "2026-12-25", "tone": "trader",
+    "title": "$FOURSEAT on Pons",
+    "body": "The token launched on Pons, paired with ETH. Its address went into the app and the site in the same change, so the fee tiers read the right token.",
+    "proof": [["Launch transaction", "https://robinhoodchain.blockscout.com/tx/0xdadf84288f663403ebaced5a7dcf1be65f61fadb395d34eb72b635f7d0c5e373"], ["Commit 0369310", "https://github.com/fourseatxyz/fourseat/commit/0369310f6164a7ea096e579af16472e3a52b9912"]]
+  },
+  {
+    "id": "keystore", "date": "2026-12-25", "tone": "scout",
+    "title": "The wallet code in the public repo",
+    "body": "src/keystore.ts, which seals the trading wallet with your passphrase, had been left out of the first export. It is public now, so the repo runs as it is.",
+    "proof": [["Commit d2c2573", "https://github.com/fourseatxyz/fourseat/commit/d2c2573016caa19662672dc114386d1881fd03c1"]]
+  },
+  {
+    "id": "first", "date": "2026-12-25", "tone": "plain",
+    "title": "Fourseat goes public",
+    "body": "The app, the website and the docs went public on GitHub under the MIT license: four agents, seven checks, pretend money and real trading, and the MCP tools.",
+    "proof": [["Commit 86be529", "https://github.com/fourseatxyz/fourseat/commit/86be529249925dd4774d992293a6b3f44b7fddbc"]]
+  }
+]
