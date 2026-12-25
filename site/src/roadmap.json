@@ -93,17 +93,21 @@
     {
       "id": "fee",
       "tone": "analyst",
-      "status": "built",
+      "status": "live",
       "title": "$FOURSEAT fee discount",
-      "body": "The app reads the $FOURSEAT in your trading wallet and takes up to 50% off the Fourseat fee on real trades. The fee itself is not switched on in the public code yet, because no fee wallet is set, so today a real trade pays no Fourseat fee at all.",
+      "body": "Each real buy and sell pays a 1% Fourseat fee in ETH, inside the same transaction, to the Fourseat dev wallet. The app reads the $FOURSEAT in your trading wallet and takes 10%, 30% or 50% off.",
       "links": [
         [
           "$FOURSEAT",
           "/token/"
         ],
         [
-          "The code",
-          "{{repo}}/blob/main/src/fees.ts"
+          "Fee wallet",
+          "/token/#fee-wallet"
+        ],
+        [
+          "Commit 1f3f368",
+          "https://github.com/fourseatxyz/fourseat/commit/1f3f3683e6562146839fa9afed4d738fedb8420e"
         ]
       ]
     },
