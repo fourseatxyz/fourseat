@@ -11,6 +11,7 @@ css/js/config, and writes sitemap.xml + robots.txt. It fails on unknown tags and
 internal links that point nowhere.
 
 Tags: [[fee]] [[most]] [[tiers]] [[feedata]] [[ca]] (home only) [[contract]] [[face scout]] [[faces]]
+      [[rmlegend]] [[roadmap1]] [[roadmap2]] [[r1summary]] [[r2summary]] [[changes]] (from src/roadmap.json, src/changes.json)
       [[mascot scout]] [[shot name w h | alt]] [[code | ...]] [[next id]] [[verdict]] {{repo}} {{x}} {{tg}} {{port}}
 The mascots come from src/static/assets/mascots/*.svg (made by art/mascots/make.py) and are inlined,
 so their eyes can blink.
@@ -139,6 +140,90 @@ def next_link(fid):
     return (f'<a class="next {tone}" href="/features/{fid}/"><span><small>Next</small><b>{name}</b></span>'
             f'{deco}<i class="arrow" aria-hidden="true">&rarr;</i></a>')
 
+# ---------------------------------------------------------------- roadmap and changes (src/roadmap.json, src/changes.json)
+DATA = os.path.join(HERE, 'src')
+def _data(name):
+    p = os.path.join(DATA, name)
+    return json.load(open(p, encoding='utf8')) if os.path.exists(p) else None
+ROADMAP = _data('roadmap.json')
+CHANGES = _data('changes.json')
+WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+def words(n): return WORDS[n] if n < len(WORDS) else str(n)
+COLUMNS = [('flying', 'Flying', 'Being built now', 'scout'), ('next', 'Next', 'Starts when Flying lands', 'analyst'), ('later', 'Later', 'After that', 'risk')]
+
+def _a(label, href):
+    ext = href.startswith('http') or href.startswith('{{repo}}')
+    rel = ' rel="noopener"' if ext else ''
+    return f'<a href="{esc(href)}"{rel}>{esc(label)}</a>'
+
+def status_chip(st):
+    if st not in ROADMAP['statuses']: sys.exit(f'roadmap: unknown status {st!r}')
+    return f'<span class="st st-{st}">{esc(ROADMAP["statuses"][st][0])}</span>'
+
+def rm_legend():
+    used = {i['status'] for i in ROADMAP['r1'] + ROADMAP['r2']}
+    rows = ''.join(f'<li>{status_chip(k)}<span>{esc(v[1])}</span></li>' for k, v in ROADMAP['statuses'].items() if k in used)
+    return f'<ul class="rm-legend">{rows}</ul>'
+
+def _tally(items):
+    """'Five are live, one is built.' in the order of the legend."""
+    parts = []
+    for k in ROADMAP['statuses']:
+        n = sum(1 for i in items if i['status'] == k)
+        if n: parts.append(f'{words(n).lower()} {"is" if n == 1 else "are"} {ROADMAP["statuses"][k][0].lower()}')
+    if not parts: return ''
+    text = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+    return text[0].upper() + text[1:] + '.'
+
+def r1_summary():
+    items = ROADMAP['r1']
+    return f'{words(len(items))} items. {_tally(items)}'
+
+def r2_summary():
+    items = ROADMAP['r2']
+    return f'{words(len(items))} items, in order, with no dates. {_tally(items)}'
+
+def _links(links, lead='Check it'):
+    if not links: return ''
+    return f'<p class="rm-links"><span>{lead}</span>' + ''.join(_a(l, h) for l, h in links) + '</p>'
+
+def roadmap1():
+    out = ['<ul class="rm-done" data-reveal-group>']
+    for i in ROADMAP['r1']:
+        out.append(f'<li class="rm-card {i["tone"]}" id="r1-{i["id"]}"><div class="rm-top">{face(i["tone"] if i["tone"] in SEATS else "trader")}{status_chip(i["status"])}</div>'
+                   f'<h3>{esc(i["title"])}</h3><p>{esc(i["body"])}</p>{_links(i["links"])}</li>')
+    out.append('</ul>')
+    return ''.join(out)
+
+def roadmap2():
+    out, n = ['<div class="rm-cols">'], 0
+    for key, name, sub, tone in COLUMNS:
+        items = [i for i in ROADMAP['r2'] if i['column'] == key]
+        lis = []
+        for i in items:
+            n += 1
+            lis.append(f'<li class="rm-item st-is-{i["status"]}" id="r2-{i["id"]}"><div class="rm-top"><span class="rm-n">{n:02d}</span>{status_chip(i["status"])}</div>'
+                       f'<h4>{esc(i["title"])}</h4><p>{esc(i["body"])}</p>{_links(i["links"], "See it")}</li>')
+        out.append(f'<section class="rm-col {tone}" aria-label="{name}" data-reveal><header>{face(tone)}<div><h3>{name}</h3><small>{sub}</small></div></header>'
+                   f'<ol>{"".join(lis)}</ol></section>')
+    out.append('</div>')
+    return ''.join(out)
+
+def changes_list():
+    if not CHANGES: sys.exit('changes.json is missing')
+    out = ['<ol class="log">']
+    for c in CHANGES:
+        proof = ''.join(_a(l, h) for l, h in c['proof'])
+        if not proof: sys.exit(f'changes: {c["title"]!r} has no proof link')
+        out.append(f'<li class="log-item {c.get("tone", "plain")}" id="{esc(c["id"])}"><time datetime="{esc(c["date"])}">{esc(day(c["date"]))}</time>'
+                   f'<div class="log-body"><h3>{esc(c["title"])}</h3><p>{esc(c["body"])}</p><p class="rm-links"><span>Proof</span>{proof}</p></div></li>')
+    out.append('</ol>')
+    return ''.join(out)
+
+def day(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{d} {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} {y}'
+
 # ---------------------------------------------------------------- icons
 ICON = {
     'github': 'M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3',
@@ -155,7 +240,7 @@ LOGO = ('<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle class=
         '<circle class="s s1" cx="7" cy="7" r="2.6"/><circle class="s s2" cx="25" cy="7" r="2.6"/>'
         '<circle class="s s3" cx="25" cy="25" r="2.6"/><circle class="s s4" cx="7" cy="25" r="2.6"/></svg>')
 
-NAV = [('/how-it-works/', 'How it works'), ('/docs/', 'Docs'), ('/security/', 'Security'), ('/faq/', 'FAQ'), ('/token/', '$FOURSEAT')]
+NAV = [('/how-it-works/', 'How it works'), ('/docs/', 'Docs'), ('/security/', 'Security'), ('/roadmap/', 'Roadmap'), ('/faq/', 'FAQ'), ('/token/', '$FOURSEAT')]
 
 def feature_links():
     out = []
@@ -195,7 +280,7 @@ def col(title, items):
 def footer():
     feats = [(f'/features/{f[0]}/', f[2], '') for f in FEATURES]
     learn = [('/how-it-works/', 'How it works', ''), ('/docs/', 'Docs', ''), ('/docs/#troubleshooting', 'Troubleshooting', ''), ('/faq/', 'FAQ', '')]
-    proj = [('/token/', '$FOURSEAT', ''), (REPO, 'Source code', 'github'), (f'{REPO}/issues', 'Report a problem', 'github'),
+    proj = [('/token/', '$FOURSEAT', ''), ('/roadmap/', 'Roadmap', ''), (REPO, 'Source code', 'github'), (f'{REPO}/issues', 'Report a problem', 'github'),
             (f'{REPO}/commits/main', 'Latest changes', 'github'), (f'{REPO}/blob/main/LICENSE', 'MIT license', 'github')]
     trust = [('/security/', 'Security', ''), ('/risk/', 'Risk notice', ''), ('/privacy/', 'Privacy', ''), ('/terms/', 'Terms', '')]
     official = [(SITE + '/', 'fourseat.xyz', ''), (LINKS['x'] or '#', 'X', 'x'), (LINKS['telegram'] or '#', 'Telegram', 'telegram'),
@@ -218,6 +303,10 @@ def tags(body, file):
     body = (body.replace('[[fee]]', pay(0)).replace('[[most]]', f'{TIERS[-1]["off"]}%')
             .replace('[[tiers]]', tiers()).replace('[[ca]]', ca_block()).replace('[[contract]]', contract()).replace('[[verdict]]', verdict())
             .replace('[[feedata]]', esc(json.dumps({'bps': FEE_BPS, 'tiers': TIERS}))).replace('[[faces]]', faces()))
+    if '[[roadmap' in body or '[[rm' in body or '[[r1' in body or '[[r2' in body:
+        body = (body.replace('[[rmlegend]]', rm_legend()).replace('[[roadmap1]]', roadmap1()).replace('[[roadmap2]]', roadmap2())
+                .replace('[[r1summary]]', r1_summary()).replace('[[r2summary]]', r2_summary()))
+    if '[[changes]]' in body: body = body.replace('[[changes]]', changes_list())
     body = re.sub(r'\[\[face (\w+)(?: (\w+))?\]\]', lambda m: face(m.group(1), m.group(2) or ''), body)
     body = re.sub(r'\[\[mascot (\w+)\]\]', lambda m: figure(m.group(1)), body)
     body = re.sub(r'\[\[svg (\w+)\]\]', lambda m: mascot(m.group(1)), body)
