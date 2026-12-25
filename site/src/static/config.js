@@ -7,7 +7,7 @@ window.FOURSEAT = {
   website: 'https://fourseat.xyz',
   chain: 'Robinhood Chain',
   launchpad: 'Pons',
-  contractAddress: '',
+  contractAddress: '0xB0EedCC29fe05461E82A5dC5B6e1bC692cb4Faaa',
   supply: '',
   links: {
     x: 'https://x.com/fourseatxyz',

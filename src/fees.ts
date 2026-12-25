@@ -12,7 +12,7 @@ import type { Hex } from './types.ts'
  * ──────────────────────────────────────────────────────────────────────────────
  */
 export const FEE_RECIPIENT = ''
-export const FOURSEAT_TOKEN = ''
+export const FOURSEAT_TOKEN = '0xB0EedCC29fe05461E82A5dC5B6e1bC692cb4Faaa'
 
 export interface FeeSchedule {
   /** Full fee on every real buy and every real sell, in basis points (100 = 1%). */
